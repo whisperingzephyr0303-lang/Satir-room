@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satir Room｜冰山對話 AVG</title>
+<style>
+:root{--ink:#283632;--muted:#74827b;--paper:#f5f5ef;--teal:#557f72;--teal-dark:#365f54;--mint:#e8f0e9;--gold:#bd9860;--line:#e1e7df;--rose:#a86f70}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:radial-gradient(ellipse at 15% 15%,#f3e9d7 0,transparent 32%),radial-gradient(ellipse at 85% 20%,#cbded2 0,transparent 36%),linear-gradient(145deg,#e9eee8,#dfe9e2 55%,#f3f0e8);background-attachment:fixed}
+header{height:66px;padding:0 clamp(16px,5vw,64px);display:flex;align-items:center;justify-content:space-between;background:#f9faf5cc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffffa8;position:sticky;top:0;z-index:5}
+.brand{font-weight:850;letter-spacing:.1em}.brand span{color:var(--teal)}
+.music{border:1px solid #c9d9cf;background:#fff9;color:var(--teal-dark);border-radius:22px;padding:8px 12px;cursor:pointer;font-size:12px}
+main{max-width:900px;margin:34px auto;padding:0 18px 60px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--teal);font-weight:800}
+h1{font-size:clamp(26px,5vw,38px);margin:8px 0 7px}
+.lead{color:var(--muted);line-height:1.7;margin:0 0 22px;font-size:14px}
+.card{background:#fffffff0;border:1px solid #ffffffd9;border-radius:20px;box-shadow:0 18px 50px #344b3b16;overflow:hidden}
+.topline{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chapter{font-size:12px;font-weight:800}.progress{font-size:11px;color:var(--teal);background:var(--mint);padding:7px 11px;border-radius:20px}
+.story{padding:24px clamp(18px,4vw,38px) 28px}
+.scene-label{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.scene-title{font-size:20px;font-weight:800;margin:8px 0 14px}
+.client{display:flex;gap:13px;align-items:flex-start;margin:12px 0 20px}
+.avatar{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#dce9df,#f1e8d6);display:grid;place-items:center;font-size:23px;flex:none}
+.speech{background:#f2f4ef;border:1px solid #e8ece5;border-radius:4px 16px 16px 16px;padding:15px 17px;line-height:1.85;font-size:15px;max-width:700px}
+.narration{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 17px;padding-left:3px}
+.prompt{font-weight:800;font-size:14px;margin:22px 0 12px}
+.choices{display:grid;gap:10px}
+.choice{width:100%;text-align:left;border:1px solid #dce5dd;background:#fff;border-radius:13px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;transition:.16s;line-height:1.6}
+.choice:hover{border-color:#85a999;background:#f5faf5;transform:translateY(-1px)}
+.choice b{display:block;font-size:13px;margin-bottom:3px;color:var(--teal-dark)}
+.choice span{font-size:12px;color:#69766f}
+.coach{margin-top:18px;padding:13px 15px;border-radius:12px;background:#f8f5ec;border:1px solid #eee6d5;font-size:12px;line-height:1.7;color:#76664a;display:none}
+.coach strong{display:block;margin-bottom:3px;color:#987846}
+.ending{display:none;padding:26px clamp(18px,4vw,38px) 30px;background:linear-gradient(135deg,#f7f8f1,#edf4ed)}
+.ending-badge{display:inline-block;border-radius:20px;background:#e3eee5;color:var(--teal-dark);padding:7px 12px;font-size:11px;font-weight:800}
+.ending h2{font-size:25px;margin:12px 0 8px}
+.ending p{font-size:14px;line-height:1.85;color:#59675f}
+.reflection{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.reflection div{background:#ffffffb8;border:1px solid #e4eae1;border-radius:12px;padding:13px;font-size:12px;line-height:1.7}
+.reflection b{display:block;color:var(--teal-dark);margin-bottom:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--teal);color:white;font-weight:750;cursor:pointer}
+.btn.secondary{background:#e9eee9;color:var(--ink)}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.7;margin:16px 4px}
+@media(max-width:600px){main{margin:22px auto}.story{padding-top:20px}.reflection{grid-template-columns:1fr}.speech{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SATIR <span>ROOM</span></div><button class="music" id="music">♫ 開啟氛圍音樂</button></header>
+<main>
+<div class="kicker">A STORY-BASED LEARNING EXPERIENCE</div>
+<h1>薩提爾冰山對話室</h1>
+<p class="lead">這次不需要自己想台詞。選擇你想採取的回應，看看一段對話如何發展，以及不同選擇可能帶來什麼結果。</p>
+<section class="card">
+ <div class="topline"><div class="chapter" id="chapter">CHAPTER 01｜沒有被看見的努力</div><div class="progress" id="progress">故事開始</div></div>
+ <div class="story" id="story">
+  <div class="scene-label">SCENE 01 · THE FIRST MOMENT</div>
+  <div class="scene-title" id="sceneTitle">下班後的談話</div>
+  <div class="client"><div class="avatar">🌱</div><div class="speech" id="speech">「我最近真的很悶。我明明做了很多事，但主管開會時只稱讚另一個同事。我覺得自己好像透明人。」</div></div>
+  <p class="narration" id="narration">她說完後低下頭，手指反覆摺著紙杯。你有幾秒鐘可以決定怎麼回應。</p>
+  <div class="prompt" id="prompt">你會怎麼回應？</div>
+  <div class="choices" id="choices"></div>
+  <div class="coach" id="coach"><strong>✦ 觀察員的小提醒</strong><span id="coachText"></span></div>
+ </div>
+ <div class="ending" id="ending">
+  <span class="ending-badge" id="endingBadge">ENDING</span>
+  <h2 id="endingTitle"></h2>
+  <p id="endingText"></p>
+  <div class="reflection">
+   <div><b>這條路徑發生了什麼</b><span id="pathText"></span></div>
+   <div><b>薩提爾視角的學習重點</b><span id="lessonText"></span></div>
+   <div><b>你做得不錯的地方</b><span id="goodText"></span></div>
+   <div><b>下次可以嘗試</b><span id="tryText"></span></div>
+  </div>
+  <div class="actions"><button class="btn" id="again">再玩一次｜探索不同結局</button><button class="btn secondary" id="restart">回到故事開頭</button></div>
+ </div>
+</section>
+<p class="footer-note">學習提醒：本遊戲將薩提爾冰山概念轉化為情境練習，選項沒有唯一標準答案。結局呈現的是這段虛構對話的可能走向，不是對任何人的心理診斷或人格評價。</p>
+</main>
+<script>
+const nodes={
+ start:{title:"下班後的談話",label:"SCENE 01 · THE FIRST MOMENT",speech:"「我最近真的很悶。我明明做了很多事，但主管開會時只稱讚另一個同事。我覺得自己好像透明人。」",narration:"她說完後低下頭，手指反覆摺著紙杯。你有幾秒鐘可以決定怎麼回應。",prompt:"你會怎麼回應？",choices:[
+  {t:"先接住她的感受",d:"讓她知道你聽見了失落與委屈。",to:"feel",v:{trust:2,attune:2},tip:"先回應情緒，讓對方感覺被聽見；不急著解釋主管的想法。"},
+  {t:"了解事情的經過",d:"詢問會議上發生了什麼，以及她做了哪些努力。",to:"event",v:{trust:1,clarity:2},tip:"釐清事件能建立共同脈絡，但記得不要讓對話變成盤問。"},
+  {t:"直接提供解決方法",d:"建議她主動向主管爭取曝光或換一個工作環境。",to:"advice",v:{fix:2},tip:"解決問題可能有幫助，但若太早給建議，對方可能感到自己的情緒被跳過。"}
+ ]},
+ feel:{title:"情緒浮上來了",label:"SCENE 02 · FEELINGS",speech:"「對，就是委屈。我不是一定要被稱讚，可是每次都像沒有人看到我做的事……久了真的會懷疑是不是自己很沒用。」",narration:"她的聲音有點哽咽，但仍努力保持平靜。",prompt:"你接下來想怎麼陪她？",choices:[
+  {t:"反映並確認你的理解",d:"「你好像不只是失望，也有一種努力被忽略的委屈。我理解得對嗎？」",to:"belief",v:{trust:2,attune:2},tip:"反映後邀請對方修正，比替對方定義情緒更尊重。"},
+  {t:"問她為什麼這麼在意稱讚",d:"試著理解肯定對她的意義。",to:"meaning",v:{trust:0,depth:1},tip:"這個問題可能切入重要意義，但語氣若太快，對方可能感到被質疑。"},
+  {t:"告訴她不要否定自己",d:"提醒她不要因為主管一次的反應就懷疑能力。",to:"comfort",v:{fix:1,trust:0},tip:"安慰出於善意，但也可能讓對方覺得自己不該有這些感受。"}
+ ]},
+ event:{title:"事情的細節",label:"SCENE 02 · THE EVENT",speech:"「那個專案其實很多部分是我收尾的。我也不是要搶功勞，只是主管報告成果時，完全沒提到我。」",narration:"她說得很具體，接著停了一下，似乎還有話想說。",prompt:"你會怎麼接？",choices:[
+  {t:"摘要她在意的部分",d:"「你不是要搶功，而是希望自己的投入不要被抹掉。」",to:"belief",v:{trust:2,attune:2},tip:"摘要能讓對方感受到你有跟上，也能幫助她整理自己的在意。"},
+  {t:"問她有沒有跟主管反映",d:"把焦點放在她曾經採取的行動。",to:"action",v:{clarity:1,fix:1},tip:"了解應對方式有助於理解互動脈絡，也留意不要太快進入績效檢討。"},
+  {t:"替主管找理由",d:"「主管可能只是忘記了，不一定是故意的。」",to:"defend",v:{fix:1},tip:"替第三方解釋可能太早，容易讓當事人感覺你站到另一邊。"}
+ ]},
+ advice:{title:"建議沒有被接住",label:"SCENE 02 · TOO SOON?",speech:"「我知道你是好意啦……可是我不是沒想過這些。我只是覺得很累，好像連說出來都要先證明自己有努力。」",narration:"她把身體往椅背靠，語氣變得客氣而疏遠。",prompt:"你注意到她退開了。你會怎麼做？",choices:[
+  {t:"承認自己可能太快給建議",d:"「我剛剛急著幫你想辦法，可能沒有先聽懂你。抱歉，我們可以慢一點。」",to:"repair",v:{trust:2,attune:2},tip:"能察覺關係中的距離並修復，是重要的助人能力。"},
+  {t:"繼續說明建議的好處",d:"希望她理解你只是想幫忙。",to:"defend",v:{fix:2},tip:"解釋自己的善意，不一定能回應對方此刻的需要。"},
+  {t:"問她想要什麼幫助",d:"把選擇權交還給她。",to:"choice",v:{trust:1,clarity:1},tip:"詢問對方此刻需要什麼，能支持自主性；也可以先確認她是否想繼續談。"}
+ ]},
+ belief:{title:"話語背後的意思",label:"SCENE 03 · MEANING",speech:"「我好像一直都要很努力，才有資格被肯定。如果沒有被看見，我就會覺得自己不夠好。」",narration:"這句話讓你聽見：事件之外，似乎還有她對自己的看法。",prompt:"你想往哪個方向探索？",choices:[
+  {t:"溫和探索這個信念",d:"「當你覺得自己不夠好時，心裡會怎麼看待自己？」",to:"longing",v:{trust:1,depth:2},tip:"探索觀點時，保持好奇，不急著追溯原因或判定信念從何而來。"},
+  {t:"確認她真正期待什麼",d:"「如果主管有看見你的努力，你希望那代表什麼？」",to:"longing",v:{trust:1,depth:2},tip:"從期待的意義往深處走，有機會接近她重視的關係與價值。"},
+  {t:"提醒她不要把價值交給別人決定",d:"鼓勵她肯定自己。",to:"comfort",v:{fix:1,trust:0},tip:"自我肯定很重要，但在對方還沒被理解前，勸說可能太快。"}
+ ]},
+ meaning:{title:"稱讚的意義",label:"SCENE 03 · WHAT MATTERS",speech:"「我也不知道……可能我只是想知道，我不是可有可無的人。我做的事情是有意義的。」",narration:"她沒有立刻看向你，但語氣比剛才慢了下來。",prompt:"你會如何回應？",choices:[
+  {t:"陪她把這份在意說清楚",d:"「被看見對你來說，好像不只是稱讚，而是確認自己有份量。」",to:"longing",v:{trust:2,depth:2},tip:"把具體事件連結到個人意義時，記得用試探語氣並邀請對方確認。"},
+  {t:"問她以前是否也有類似經驗",d:"想了解這份感受是否曾在其他關係出現。",to:"past",v:{depth:1},tip:"過去經驗可能相關，但不必急著挖掘；先確認當事人願不願意談。"},
+  {t:"告訴她她當然很重要",d:"直接給予肯定。",to:"comfort",v:{fix:1},tip:"肯定可以溫暖人，但也可以先了解她如何定義自己的重要性。"}
+ ]},
+ comfort:{title:"好意與距離",label:"SCENE 03 · THE DISTANCE",speech:"「嗯，我知道你是想鼓勵我。只是我現在還是有點難受，不知道怎麼說才好。」",narration:"她沒有離開，但也沒有繼續往下說。你可以選擇尊重這個停頓。",prompt:"此刻最合適的下一步是？",choices:[
+  {t:"允許停頓，陪她待一下",d:"「沒關係，不用急著整理好。我可以先陪你待在這裡。」",to:"longing",v:{trust:2,attune:2},tip:"不急著填滿沉默，也是一種陪伴。"},
+  {t:"問她此刻最需要什麼",d:"讓她決定要繼續談、休息，或轉換話題。",to:"choice",v:{trust:1,clarity:1},tip:"提供選擇能支持自主性，不把對話進度放在個人需要之前。"},
+  {t:"換個輕鬆話題",d:"先讓情緒緩和下來。",to:"choice",v:{trust:0},tip:"轉換話題有時能調節情緒，但先詢問意願會更尊重對方。"}
+ ]},
+ action:{title:"她曾經怎麼做",label:"SCENE 03 · COPING",speech:"「我有試著跟主管提過，但他只說大家都很辛苦。我後來就不太想講了，反正講了也沒用。」",narration:"你聽見她從溝通轉向沉默，也聽見一句「反正沒用」。",prompt:"你會怎麼回應？",choices:[
+  {t:"探索沉默對她的保護",d:"「不再提起這件事，對你來說有什麼好處？又有什麼代價？」",to:"belief",v:{depth:2,trust:1},tip:"理解應對姿態背後的保護功能，比直接要求改變更有幫助。"},
+  {t:"幫她設計下一次溝通方式",d:"一起想一個更具體的表達方式。",to:"choice",v:{fix:1,clarity:1},tip:"行動方案可以留到當事人準備好時，不必急著跳過內在經驗。"},
+  {t:"問她是否想離職",d:"把焦點轉向職涯選擇。",to:"choice",v:{fix:1},tip:"這可能是重要選項，但先確認她現在想談的是情緒還是決策。"}
+ ]},
+ defend:{title:"對話出現距離",label:"SCENE 03 · DISCONNECTION",speech:"「也許吧。算了，可能是我太敏感了。」",narration:"她開始把責任收回自己身上，對話似乎快要關起來。",prompt:"你想怎麼回應這個轉變？",choices:[
+  {t:"注意到她開始否定自己",d:"「我聽見你說自己太敏感，我想知道這是你真的這麼想，還是你覺得自己不應該有這種感受？」",to:"repair",v:{trust:2,depth:1},tip:"留意語言轉變，並以開放方式確認，不替她決定答案。"},
+  {t:"說明你不是那個意思",d:"再解釋一次自己沒有要否定她。",to:"repair",v:{trust:0},tip:"澄清意圖有其必要，但也要回到對方接收到的感受。"},
+  {t:"結束這個話題",d:"避免讓她繼續不舒服。",to:"choice",v:{trust:0},tip:"尊重停止的權利很重要；可以先確認她是否想暫停，而不是直接抽離。"}
+ ]},
+ repair:{title:"重新建立連結",label:"SCENE 04 · REPAIR",speech:"「謝謝你願意停下來聽。我其實不太習慣把這些話說出來，會怕自己看起來很脆弱。」",narration:"她重新看向你，語氣裡有一點不確定，也有一點信任。",prompt:"你想怎麼回應她的脆弱？",choices:[
+  {t:"接納她的步調",d:"「願意說出來已經不容易了，你不用在這裡表現得很堅強。」",to:"longing",v:{trust:2,attune:2},tip:"肯定她的自主與努力，不把脆弱浪漫化，也不要求她繼續揭露。"},
+  {t:"問她最害怕別人怎麼看",d:"探索她對脆弱的感受。",to:"longing",v:{depth:1,trust:1},tip:"可以探索感受的感受，但注意對方是否準備好。"},
+  {t:"告訴她每個人都會脆弱",d:"用普遍化經驗減少她的羞愧。",to:"choice",v:{trust:0},tip:"正常化有時能減輕孤單，但也可能沖淡她獨特的經驗。"}
+ ]},
+ past:{title:"她想起一段經驗",label:"SCENE 04 · OLD MEANINGS",speech:"「以前在家裡也是這樣吧。好像只有考得好、做得好，才比較會被注意到。但我不確定是不是這個原因。」",narration:"她正在試著連結過去，但仍保留自己的不確定。",prompt:"你會怎麼陪她？",choices:[
+  {t:"尊重她的不確定",d:"「我們不需要現在就確定原因。你想多談談那時候的感覺嗎？」",to:"longing",v:{trust:2,depth:2},tip:"不急著建立因果，讓當事人保有詮釋自己經驗的主體性。"},
+  {t:"直接指出她的原生家庭影響",d:"替她整理出一個可能的解釋。",to:"longing",v:{depth:0,trust:0},tip:"理論不能取代當事人的自我理解，避免把推論說成事實。"},
+  {t:"回到現在的職場問題",d:"避免談太深，聚焦當下。",to:"choice",v:{trust:1,clarity:1},tip:"回到當下也可以是合適選擇，尤其當事人尚未準備好談過去。"}
+ ]},
+ choice:{title:"把選擇權交還給她",label:"SCENE 04 · AUTONOMY",speech:"「我想我現在還不確定要怎麼辦。我可能只是需要有人先聽我說完。」",narration:"她沒有要求你解決問題，而是說出了此刻的需要。",prompt:"你想如何收束這段談話？",choices:[
+  {t:"確認她希望被聽見",d:"「好，那我們先不急著找方法。今天你最希望我記得的是什麼？」",to:"final",v:{trust:2,attune:1},tip:"尊重當事人當下的需要，也能讓對話有一個有意義的收束。"},
+  {t:"一起整理一個小小的下一步",d:"問她是否願意想一個不勉強自己的行動。",to:"final",v:{trust:1,clarity:2},tip:"行動應由當事人選擇，而且可以很小；不是每次對話都必須有行動。"},
+  {t:"替她決定先去找主管談",d:"提出明確的解決方向。",to:"final",v:{fix:1},tip:"建議可以作為選項，但不要把自己的方案變成對方的作業。"}
+ ]},
+ longing:{title:"靠近真正重要的事",label:"SCENE 05 · LONGING",speech:"「我想要的可能不是大家一直稱讚我。我只是希望自己做的事有價值，也希望不用一直證明，才覺得自己值得被尊重。」",narration:"她停了一會兒，像是第一次把這些話完整說出來。",prompt:"你會如何陪她帶著這份理解往前？",choices:[
+  {t:"回映她說出的渴望",d:"「你希望自己的價值不必靠不斷表現來換取，也希望被尊重。」",to:"final",v:{trust:2,depth:2,attune:1},tip:"渴望不是標準答案；回映後讓她確認、補充或修正。"},
+  {t:"邀請她看見自己的資源",d:"「即使現在沒有得到肯定，你覺得自己有哪些能力或力量一直都在？」",to:"final",v:{trust:1,depth:1},tip:"連結自我與資源時，避免把焦點硬轉成正向思考。"},
+  {t:"討論如何讓主管看見成果",d:"把洞察轉成可行的工作溝通策略。",to:"final",v:{clarity:2,fix:1},tip:"具體行動可以有幫助，最好先確認她現在是否想進入問題解決。"}
+ ]},
+ final:{title:"對話暫告一段落",label:"SCENE 06 · CLOSING",speech:"「謝謝你今天聽我說。我好像比較知道自己在意的是什麼了。事情還沒解決，但至少沒有剛才那麼混亂。」",narration:"你們準備結束這次談話。她仍有自己的步調，而你也不需要替她完成所有事情。",prompt:"選擇一種結尾方式：",choices:[
+  {t:"摘要今天的理解，邀請她補充",d:"讓她確認哪些部分貼近、哪些地方需要修正。",to:"END",v:{trust:2,attune:2},tip:"以對方的語言收束，並保留修正空間。"},
+  {t:"邀請她選擇下一個小步驟",d:"不代替她決定，只整理她願意嘗試的事。",to:"END",v:{trust:1,clarity:2},tip:"把自主選擇留給當事人，行動大小由她決定。"},
+  {t:"告訴她你相信她能處理好",d:"用鼓勵作為結束。",to:"END",v:{fix:1},tip:"鼓勵可以支持人，也可搭配具體回顧，避免讓結尾只剩一句正向口號。"}
+ ]}
+};
+let state={trust:0,attune:0,depth:0,clarity:0,fix:0,steps:0,visited:[]};
+function render(id){
+ if(id==="END"){showEnding();return}
+ const n=nodes[id];state.visited.push(id);state.steps++;
+ document.getElementById("sceneTitle").textContent=n.title;
+ document.querySelector(".scene-label").textContent=n.label;
+ document.getElementById("speech").textContent=n.speech;
+ document.getElementById("narration").textContent=n.narration;
+ document.getElementById("prompt").textContent=n.prompt;
+ document.getElementById("progress").textContent=`故事進度 ${Math.min(state.steps,6)} / 6`;
+ const choices=document.getElementById("choices");choices.innerHTML="";
+ n.choices.forEach((c,i)=>{
+  const b=document.createElement("button");b.className="choice";
+  const title=document.createElement("b");title.textContent=`${i+1}. ${c.t}`;
+  const desc=document.createElement("span");desc.textContent=c.d;
+  b.append(title,desc);b.onclick=()=>{Object.keys(c.v).forEach(k=>state[k]+=c.v[k]);document.getElementById("coachText").textContent=c.tip;document.getElementById("coach").style.display="block";setTimeout(()=>{document.getElementById("coach").style.display="none";render(c.to)},450)};
+  choices.appendChild(b);
+ });
+}
+function showEnding(){
+ document.getElementById("story").style.display="none";
+ const e=document.getElementById("ending");e.style.display="block";
+ const score=state.trust+state.attune+state.depth;
+ let data;
+ if(state.trust>=7 && state.attune>=3){
+  data={badge:"ENDING A｜建立連結",title:"她感覺自己被理解了",text:"這段對話中，你多次停下來確認她的感受與意思，也願意在關係出現距離時修復。她未必立刻找到解方，但比較能在安全的互動裡理解自己。",path:"你多次選擇先聽、反映、確認與尊重步調。信任感逐漸累積，對話因此有空間走向更深的自我理解。",lesson:"薩提爾取向重視冰山下的內在經驗，也重視互動中的一致性與關係品質。深度不是靠問得尖銳，而是建立在安全與尊重上。",good:"你願意跟隨她的語言，而不是急著替她解釋或修理問題。",try:"練習在每次反映後停一下，問：「我這樣理解有貼近你嗎？」"};
+ }else if(state.fix>=3 && state.trust<6){
+  data={badge:"ENDING B｜問題解決優先",title:"事情有了方向，感受還沒被完整聽見",text:"你很快提供建議、鼓勵或行動方案。這可能讓對話比較有效率，但她也可能還沒來得及說清楚自己的委屈，就被帶往下一步。這不是失敗，而是提醒你留意節奏。",path:"你較常把注意力放在釐清問題、提出方法或鼓勵對方。對話有行動方向，但情緒與個人意義的探索相對有限。",lesson:"助人者的善意不等於對方此刻需要的回應。先確認對方需要被理解、整理，還是一起找方法，再決定介入方向。",good:"你有行動力，也希望對方的困境能有所改善。",try:"下次先問：「你現在比較希望我聽你說，還是想一起想想辦法？」"};
+ }else{
+  data={badge:"ENDING C｜看見一部分的自己",title:"對話留下了一個值得繼續探索的線索",text:"你有時接住了情緒，有時又回到事件或解決方法。這段對話沒有走到很深，但已經出現一些線索。真實的助人歷程本來就不必每次都抵達最深層。",path:"你的選擇在傾聽、理解、探索與行動之間移動。部分方向有延伸，部分則暫時停留在表層。",lesson:"冰山不是闖關清單，不需要每次都走完八個層次。重點是跟隨當事人的準備度，並持續確認自己的理解。",good:"你願意留在對話裡，也嘗試從不同角度理解她的經驗。",try:"挑一個她反覆使用的詞，例如「透明人」或「沒用」，邀請她說說這個詞對她的個人意義。"};
+ }
+ document.getElementById("endingBadge").textContent=data.badge;document.getElementById("endingTitle").textContent=data.title;document.getElementById("endingText").textContent=data.text;document.getElementById("pathText").textContent=data.path;document.getElementById("lessonText").textContent=data.lesson;document.getElementById("goodText").textContent=data.good;document.getElementById("tryText").textContent=data.try;document.getElementById("progress").textContent="故事完成";
+}
+function reset(){state={trust:0,attune:0,depth:0,clarity:0,fix:0,steps:0,visited:[]};document.getElementById("story").style.display="block";document.getElementById("ending").style.display="none";document.getElementById("coach").style.display="none";document.getElementById("chapter").textContent="CHAPTER 01｜沒有被看見的努力";render("start");}
+document.getElementById("again").onclick=reset;document.getElementById("restart").onclick=reset;reset();
+// Browser-generated ambient music; starts only after user interaction.
+let ctx=null,master=null,playing=false,oscillators=[];
+function musicOn(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ctx)ctx=new AC();ctx.resume();if(playing)return;master=ctx.createGain();master.gain.value=.035;master.connect(ctx.destination);[130.81,164.81,196,261.63,329.63].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i<2?"sine":"triangle";o.frequency.value=f;g.gain.value=[.22,.13,.07,.035,.02][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});playing=true;document.getElementById("music").textContent="♫ 關閉氛圍音樂";}
+function musicOff(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];playing=false;if(master)master.disconnect();document.getElementById("music").textContent="♫ 開啟氛圍音樂";}
+document.getElementById("music").onclick=()=>playing?musicOff():musicOn();
+</script>
+</body>
+</html>
